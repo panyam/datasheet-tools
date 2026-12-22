@@ -17,3 +17,9 @@ setup:
 pdf2doc-all:
 	@[ -n "$(AGNI_DATASHEET_ROOT)" ] || { echo "set AGNI_DATASHEET_ROOT"; exit 2; }
 	$(MAKE) -C $(AGNI_DIR) pdf2doc-all VENV_DIR=$(abspath $(VENV)) DATASHEET_DIR=$(AGNI_DATASHEET_ROOT)
+
+check-binaries: ## Fail if an executable, an archive, or a binary file over 1 MB is tracked
+	scripts/local-ci check-binaries
+
+hooks: ## Install local-ci's pre-commit and pre-push hooks
+	scripts/local-ci install-hook
